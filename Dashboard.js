@@ -243,11 +243,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const movimientos = obtenerMovimientosUsuario();
     const usuario = localStorage.getItem('sgg_usuario_activo') || 'Usuario SGG';
     let totalGeneral = 0;
-  // CP-12.2: Generar resumen consolidado para PDF
-  document.getElementById('btnReporteImprimible')?.addEventListener('click', () => {
-    const movimientos = obtenerMovimientosUsuario();
-    const usuario = localStorage.getItem('sgg_usuario_activo') || 'Usuario SGG';
-    let totalGeneral = 0;
 
     const filasHTML = movimientos.map(m => {
       const monto = parseFloat(m.monto || 0);
