@@ -469,7 +469,17 @@
       <div class="total-card" style="padding: 15px;">
         <h3>Distribución por Categoría</h3>
         <canvas id="graficoGastos"></canvas>
-      </div>
+            <!-- MÒDULOS 11 Y 12: Respaldo SQLite en OPFS y Exportación de Reportes -->
+      <div class="panel-respaldo" style="margin: 15px 0; padding: 14px; border: 1px solid var(--border-card); border-radius: 10px; background-color: var(--bg-input);">
+        <h3 style="font-size: 0.95rem; margin-bottom: 10px; text-align: left;">Respaldo y Reportes</h3>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btnExportarSQLite" type="button" class="btn-secondary">Exportar Base (.sqlite)</button>
+          <label for="inputImportarSQLite" style="background-color: var(--btn-bg); color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600;">Importar Base</label>
+          <input type="file" id="inputImportarSQLite" accept=".sqlite,.db" style="display: none;" />
+          <button id="btnExportarCSV" type="button" class="btn-secondary">Descargar CSV</button>
+          <button id="btnReporteImprimible" type="button" class="btn-secondary">Resumen PDF</button>
+        </div>
+  </div>
 
       <!-- RF-05 / RF-07: FORMULARIO DE CARGA/EDICIÓN DE GASTO -->
       <form id="gastoForm">
