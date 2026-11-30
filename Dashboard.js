@@ -243,3 +243,67 @@ document.addEventListener("DOMContentLoaded", () => {
     const movimientos = obtenerMovimientosUsuario();
     const usuario = localStorage.getItem('sgg_usuario_activo') || 'Usuario SGG';
     let totalGeneral = 0;
+  // CP-12.2: Generar resumen consolidado para PDF
+  document.getElementById('btnReporteImprimible')?.addEventListener('click', () => {
+    const movimientos = obtenerMovimientosUsuario();
+    const usuario = localStorage.getItem('sgg_usuario_activo') || 'Usuario SGG';
+    let totalGeneral = 0;
+
+    const filasHTML = movimientos.map(m => {
+      const monto = parseFloat(m.monto || 0);
+      totalGeneral += monto;
+
+      return `<tr>
+        <td>${m.fecha || '-'}</td>
+        <td>${m.categoria || '-'}</td>
+        <td>${m.descripcion || '-'}</td>
+        <td>${m.metodoPago || '-'}</td>
+        <td style="text-align:right;">$${monto.toFixed(2)}</td>
+      </tr>`;
+    }).join('');
+
+    const ventanaReporte = window.open('', '_blank');
+    ventanaReporte.document.write(`
+      <!DOCTYPE html>
+      <html lang="es">
+      <head>
+        <meta charset="UTF-8">
+        <title>Reporte Consolidado - SGG</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; }
+          h1 { font-size: 18px; margin-bottom: 4px; }
+          .meta { color: #475569; font-size: 12px; margin-bottom: 20px; }
+          .resumen { margin-bottom: 20px; padding: 12px; background: #f1f5f9; border-radius: 6px; font-size: 14px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12px; }
+          th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+          th { background: #334155; color: #ffffff; }
+        </style>
+      </head>
+      <body>
+        <h1>Sistema de Gestión de Gastos (SGG) — Reporte Consolidado</h1>
+        <div class="meta">Usuario: <strong>${usuario}</strong> | Fecha de emisión: ${new Date().toLocaleDateString('es-AR')}</div>
+        <div class="resumen">
+          <strong>Total Acumulado:</strong> $${totalGeneral.toFixed(2)}
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Categoría</th>
+              <th>Descripción</th>
+              <th>Método de Pago</th>
+              <th style="text-align:right;">Monto</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filasHTML || '<tr><td colspan="5" style="text-align:center;">Sin movimientos registrados.</td></tr>'}
+          </tbody>
+        </table>
+        <script>window.onload = () => { window.print(); };<\/script>
+      </body>
+      </html>
+    `);
+    ventanaReporte.document.close();
+  });
+
+}); // Fin del addEventListener principal de dashboard.js
